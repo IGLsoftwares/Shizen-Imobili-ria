@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shizen Imobiliária — Onde a Natureza Encontra o Lar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:   #1a2e1a;
+      --moss:     #2d4a2d;
+      --sage:     #7a9e7a;
+      --sage-lt:  #b5ceb5;
+      --cream:    #f4efe6;
+      --ivory:    #faf8f4;
+      --gold:     #c9a84c;
+      --gold-lt:  #e4c97a;
+      --charcoal: #2a2a2a;
+      --warm-gray:#7a7570;
+      --white:    #ffffff;
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-card: 0 8px 40px rgba(0,0,0,0.10);
+      --shadow-lg:   0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 3px; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      padding: 22px 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: var(--transition);
+    }
+    nav.scrolled {
+      background: rgba(250,248,244,0.96);
+      backdrop-filter: blur(12px);
+      padding: 14px 6%;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: var(--forest);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon svg { width: 22px; height: 22px; }
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 2px;
+      transition: var(--transition);
+    }
+    nav.scrolled .nav-logo-text { color: var(--forest); }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px;
+      text-decoration: none; color: rgba(255,255,255,0.9);
+      transition: var(--transition); position: relative;
+    }
+    nav.scrolled .nav-links a { color: var(--charcoal); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1.5px; background: var(--gold);
+      transition: var(--transition);
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--gold); }
+    nav.scrolled .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--forest);
+      padding: 10px 24px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: var(--transition);
+    }
+    .nav-cta:hover { background: var(--forest); color: var(--gold); transform: translateY(-1px); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .hamburger span {
+      width: 24px; height: 2px; background: var(--white);
+      transition: var(--transition); border-radius: 2px;
+    }
+    nav.scrolled .hamburger span { background: var(--charcoal); }
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--forest); z-index: 999; flex-direction: column;
+      align-items: center; justify-content: center; gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display); font-size: 2.2rem; color: var(--cream);
+      text-decoration: none; letter-spacing: 2px;
+      transition: var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 24px; right: 6%;
+      background: none; border: none; color: var(--cream); font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, rgba(26,46,26,0.80) 0%, rgba(26,46,26,0.50) 50%, rgba(26,46,26,0.70) 100%),
+        url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1800&q=80') center/cover no-repeat;
+    }
+    .hero-particles {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 6%; max-width: 860px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+      padding: 6px 16px; border-radius: 50px; margin-bottom: 28px;
+      animation: fadeSlideUp 0.8s ease both;
+    }
+    .hero-badge span {
+      font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold-lt); font-weight: 500;
+    }
+    .hero-badge i { color: var(--gold); font-size: 0.7rem; }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--white); letter-spacing: -1px;
+      animation: fadeSlideUp 0.9s 0.1s ease both;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-lt); }
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.75);
+      margin: 22px 0 44px; line-height: 1.7; max-width: 520px;
+      animation: fadeSlideUp 1s 0.2s ease both;
+    }
+    /* SEARCH BOX */
+    .search-box {
+      background: var(--white); border-radius: 16px;
+      padding: 8px 8px 8px 0;
+      display: flex; flex-wrap: wrap; gap: 4px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlideUp 1s 0.3s ease both;
+      max-width: 720px;
+    }
+    .search-tabs {
+      display: flex; gap: 0;
+      background: var(--cream); border-radius: 10px;
+      margin: 8px 0 8px 8px; overflow: hidden;
+    }
+    .search-tab {
+      padding: 8px 18px; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.5px; cursor: pointer; border: none;
+      background: transparent; color: var(--warm-gray);
+      transition: var(--transition);
+    }
+    .search-tab.active {
+      background: var(--forest); color: var(--white); border-radius: 8px;
+    }
+    .search-fields {
+      display: flex; flex: 1; flex-wrap: wrap; gap: 4px;
+      padding: 4px 4px 4px 8px;
+    }
+    .search-field {
+      flex: 1; min-width: 140px; position: relative;
+    }
+    .search-field i {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--sage); font-size: 0.9rem;
+    }
+    .search-field select, .search-field input {
+      width: 100%; padding: 12px 12px 12px 36px;
+      border: 1.5px solid transparent; border-radius: 10px;
+      font-family: var(--font-body); font-size: 0.85rem;
+      color: var(--charcoal); background: var(--cream);
+      appearance: none; cursor: pointer; outline: none;
+      transition: var(--transition);
+    }
+    .search-field select:focus, .search-field input:focus {
+      border-color: var(--sage); background: var(--white);
+    }
+    .search-btn {
+      background: var(--forest); color: var(--white);
+      border: none; border-radius: 12px;
+      padding: 12px 24px; font-family: var(--font-body);
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: var(--transition);
+      display: flex; align-items: center; gap: 8px;
+      white-space: nowrap; align-self: center;
+    }
+    .search-btn:hover { background: var(--gold); color: var(--forest); transform: translateY(-1px); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 52px;
+      animation: fadeSlideUp 1s 0.4s ease both;
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem; font-weight: 600;
+      color: var(--white); line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem; color: rgba(255,255,255,0.6);
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll span { font-size: 0.7rem; color: rgba(255,255,255,0.5); letter-spacing: 2px; text-transform: uppercase; }
+    .hero-scroll i { color: rgba(255,255,255,0.5); }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 100px 6%; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--sage); margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: ''; width: 28px; height: 1.5px; background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 400; line-height: 1.1;
+      color: var(--forest); letter-spacing: -0.5px;
+    }
+    .section-title em { font-style: italic; color: var(--sage); }
+
+    /* ===== SERVICES ===== */
+    .services {
+      background: var(--forest); position: relative; overflow: hidden;
+    }
+    .services::before {
+      content: '自然'; position: absolute; right: -2%;
+      top: 50%; transform: translateY(-50%);
+      font-family: var(--font-display); font-size: 22rem;
+      color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none;
+    }
+    .services .section-label { color: var(--sage-lt); }
+    .services .section-title { color: var(--cream); }
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 64px; flex-wrap: wrap; gap: 24px;
+    }
+    .services-sub {
+      font-size: 1rem; color: rgba(255,255,255,0.55); max-width: 380px; line-height: 1.7;
+    }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 40px 32px;
+      transition: var(--transition); cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .service-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.08), transparent);
+      opacity: 0; transition: var(--transition);
+    }
+    .service-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+    .service-card:hover::after { opacity: 1; }
+    .service-icon {
+      width: 52px; height: 52px; background: rgba(201,168,76,0.12);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px; transition: var(--transition);
+    }
+    .service-card:hover .service-icon { background: rgba(201,168,76,0.25); }
+    .service-icon i { color: var(--gold); font-size: 1.3rem; }
+    .service-title {
+      font-family: var(--font-display); font-size: 1.35rem;
+      color: var(--cream); font-weight: 400; margin-bottom: 12px;
+    }
+    .service-desc { font-size: 0.875rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+    /* ===== PROPERTIES ===== */
+    .properties-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 48px; flex-wrap: wrap; gap: 24px;
+    }
+    .filter-tabs {
+      display: flex; gap: 4px; background: var(--cream);
+      border-radius: 50px; padding: 4px;
+    }
+    .filter-tab {
+      padding: 8px 22px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 500; border: none;
+      cursor: pointer; transition: var(--transition);
+      background: transparent; color: var(--warm-gray);
+    }
+    .filter-tab.active { background: var(--forest); color: var(--white); }
+    .filter-tab:hover:not(.active) { color: var(--forest); }
+    .properties-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+    .prop-card {
+      background: var(--white); border-radius: 20px;
+      overflow: hidden; box-shadow: var(--shadow-card);
+      transition: var(--transition); cursor: pointer;
+    }
+    .prop-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .prop-img {
+      position: relative; height: 240px; overflow: hidden;
+    }
+    .prop-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .prop-card:hover .prop-img img { transform: scale(1.06); }
+    .prop-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--forest); color: var(--gold);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 50px;
+    }
+    .prop-badge.aluguel { background: var(--moss); }
+    .prop-fav {
+      position: absolute; top: 16px; right: 16px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.9); border: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition);
+    }
+    .prop-fav i { color: var(--warm-gray); transition: var(--transition); font-size: 0.95rem; }
+    .prop-fav.liked i { color: #e74c3c; }
+    .prop-fav:hover { background: var(--white); transform: scale(1.1); }
+    .prop-info { padding: 24px; }
+    .prop-price {
+      font-family: var(--font-display); font-size: 1.6rem;
+      font-weight: 600; color: var(--forest);
+    }
+    .prop-price span { font-size: 0.85rem; font-weight: 400; color: var(--warm-gray); }
+    .prop-name {
+      font-size: 1rem; font-weight: 600; margin: 8px 0 4px;
+      color: var(--charcoal);
+    }
+    .prop-location {
+      font-size: 0.82rem; color: var(--warm-gray);
+      display: flex; align-items: center; gap: 5px; margin-bottom: 18px;
+    }
+    .prop-location i { color: var(--sage); }
+    .prop-details {
+      display: flex; gap: 20px; padding-top: 18px;
+      border-top: 1px solid var(--cream);
+    }
+    .prop-detail {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; color: var(--warm-gray);
+    }
+    .prop-detail i { color: var(--sage); font-size: 0.85rem; }
+    .load-more-wrap { text-align: center; margin-top: 56px; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 36px; border-radius: 50px;
+      border: 2px solid var(--forest); color: var(--forest);
+      font-family: var(--font-body); font-size: 0.875rem;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      background: transparent; transition: var(--transition);
+    }
+    .btn-outline:hover { background: var(--forest); color: var(--cream); }
+
+    /* ===== STATS ===== */
+    .stats {
+      background: var(--cream); padding: 70px 6%;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+      max-width: 900px; margin: 0 auto; text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display); font-size: 3.4rem;
+      font-weight: 600; color: var(--forest); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem; color: var(--warm-gray); letter-spacing: 1.5px;
+      text-transform: uppercase; margin-top: 8px;
+    }
+    .stat-divider {
+      width: 2px; background: linear-gradient(to bottom, transparent, var(--sage-lt), transparent);
+      align-self: stretch;
+    }
+
+    /* ===== ABOUT ===== */
+    .about { background: var(--ivory); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .about-img-wrap {
+      position: relative; border-radius: 24px; overflow: hidden;
+    }
+    .about-img-wrap img { width: 100%; height: 540px; object-fit: cover; }
+    .about-img-badge {
+      position: absolute; bottom: 28px; left: 28px;
+      background: var(--white); border-radius: 16px; padding: 18px 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .about-img-badge-num {
+      font-family: var(--font-display); font-size: 2.4rem;
+      font-weight: 600; color: var(--forest); line-height: 1;
+    }
+    .about-img-badge-label {
+      font-size: 0.78rem; color: var(--warm-gray); letter-spacing: 1px;
+      text-transform: uppercase; margin-top: 4px;
+    }
+    .about-text { padding: 20px 0; }
+    .about-text .section-title { margin-bottom: 24px; }
+    .about-desc {
+      font-size: 1rem; color: var(--warm-gray); line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-features { list-style: none; margin: 32px 0 40px; display: flex; flex-direction: column; gap: 14px; }
+    .about-features li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.9rem; color: var(--charcoal);
+    }
+    .about-features li i { color: var(--gold); font-size: 1rem; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 36px; border-radius: 50px;
+      background: var(--forest); color: var(--cream);
+      font-family: var(--font-body); font-size: 0.875rem;
+      font-weight: 600; text-decoration: none; border: none;
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-primary:hover { background: var(--gold); color: var(--forest); transform: translateY(-2px); }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { background: var(--cream); }
+    .testimonials-header {
+      text-align: center; margin-bottom: 60px;
+    }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .testi-card {
+      background: var(--white); border-radius: 20px; padding: 36px 32px;
+      box-shadow: var(--shadow-card); transition: var(--transition);
+      position: relative;
+    }
+    .testi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .testi-quote {
+      font-family: var(--font-display); font-size: 4rem;
+      color: var(--gold-lt); line-height: 0.5; margin-bottom: 20px;
+    }
+    .testi-text {
+      font-size: 0.93rem; color: var(--warm-gray); line-height: 1.8; margin-bottom: 28px;
+      font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--sage-lt);
+    }
+    .testi-name { font-weight: 600; font-size: 0.9rem; color: var(--charcoal); }
+    .testi-role { font-size: 0.78rem; color: var(--warm-gray); margin-top: 2px; }
+    .testi-stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 16px; }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: var(--forest); position: relative; overflow: hidden;
+      padding: 100px 6%; text-align: center;
+    }
+    .cta::before {
+      content: '';
+      position: absolute; top: -50%; left: -20%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12), transparent 60%);
+      pointer-events: none;
+    }
+    .cta::after {
+      content: '';
+      position: absolute; bottom: -50%; right: -20%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(122,158,122,0.08), transparent 60%);
+      pointer-events: none;
+    }
+    .cta-content { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+    .cta-title {
+      font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 400; color: var(--cream); line-height: 1.1; margin-bottom: 18px;
+    }
+    .cta-title em { font-style: italic; color: var(--gold-lt); }
+    .cta-sub { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 44px; }
+    .cta-form {
+      display: flex; gap: 10px; max-width: 500px; margin: 0 auto;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 60px; padding: 6px 6px 6px 24px;
+    }
+    .cta-form input {
+      flex: 1; background: transparent; border: none; outline: none;
+      font-family: var(--font-body); font-size: 0.9rem; color: var(--white);
+    }
+    .cta-form input::placeholder { color: rgba(255,255,255,0.4); }
+    .cta-form button {
+      background: var(--gold); color: var(--forest);
+      border: none; border-radius: 50px;
+      padding: 12px 28px; font-family: var(--font-body);
+      font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; transition: var(--transition); white-space: nowrap;
+    }
+    .cta-form button:hover { background: var(--cream); }
+
+    /* ===== CONTACT ===== */
+    .contact { background: var(--ivory); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .contact-info .section-title { margin-bottom: 20px; }
+    .contact-desc { font-size: 0.95rem; color: var(--warm-gray); line-height: 1.8; margin-bottom: 40px; }
+    .contact-items { display: flex; flex-direction: column; gap: 24px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; background: var(--cream);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon i { color: var(--forest); font-size: 1rem; }
+    .contact-item-label { font-size: 0.75rem; color: var(--warm-gray); letter-spacing: 1px; text-transform: uppercase; }
+    .contact-item-value { font-size: 0.95rem; color: var(--charcoal); font-weight: 500; margin-top: 3px; }
+    .contact-form-wrap {
+      background: var(--white); border-radius: 24px; padding: 48px;
+      box-shadow: var(--shadow-card);
+    }
+    .form-title { font-family: var(--font-display); font-size: 1.6rem; color: var(--forest); margin-bottom: 28px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.5px; color: var(--charcoal); margin-bottom: 8px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 13px 16px;
+      border: 1.5px solid var(--cream); border-radius: 12px;
+      font-family: var(--font-body); font-size: 0.9rem;
+      color: var(--charcoal); background: var(--ivory);
+      outline: none; transition: var(--transition);
+      appearance: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--sage); background: var(--white);
+    }
+    .form-textarea { height: 120px; resize: none; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit {
+      width: 100%; padding: 15px; border-radius: 12px;
+      background: var(--forest); color: var(--cream);
+      border: none; font-family: var(--font-body);
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: var(--transition);
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--gold); color: var(--forest); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--charcoal); padding: 70px 6% 30px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 52px;
+    }
+    .footer-brand .nav-logo-text { color: var(--cream) !important; font-size: 1.6rem; }
+    .footer-desc {
+      font-size: 0.875rem; color: rgba(255,255,255,0.4); line-height: 1.8;
+      margin: 18px 0 28px;
+    }
+    .footer-social {
+      display: flex; gap: 10px;
+    }
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,0.07); display: flex;
+      align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); text-decoration: none;
+      font-size: 0.9rem; transition: var(--transition);
+    }
+    .footer-social a:hover { background: var(--gold); color: var(--forest); }
+    .footer-col h4 {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a {
+      font-size: 0.875rem; color: rgba(255,255,255,0.35);
+      text-decoration: none; transition: var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold-lt); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 28px; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+    .footer-creci { font-size: 0.72rem; color: rgba(255,255,255,0.18); }
+
+    /* ===== BACK TO TOP ===== */
+    .back-top {
+      position: fixed; bottom: 30px; right: 30px; z-index: 999;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--forest); color: var(--gold);
+      border: none; cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(20px);
+      transition: var(--transition); box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--gold); color: var(--forest); }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.75); display: none;
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 24px;
+      max-width: 700px; width: 100%; max-height: 90vh;
+      overflow-y: auto; position: relative;
+    }
+    .modal-img { width: 100%; height: 320px; object-fit: cover; border-radius: 24px 24px 0 0; }
+    .modal-body { padding: 36px; }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,0.4); border: none; color: var(--white);
+      cursor: pointer; font-size: 1rem; transition: var(--transition);
+    }
+    .modal-close:hover { background: rgba(0,0,0,0.7); }
+    .modal-price {
+      font-family: var(--font-display); font-size: 2rem;
+      color: var(--forest); font-weight: 600;
+    }
+    .modal-name { font-size: 1.2rem; font-weight: 600; margin: 8px 0 4px; }
+    .modal-loc { font-size: 0.875rem; color: var(--warm-gray); display: flex; align-items: center; gap: 5px; margin-bottom: 20px; }
+    .modal-loc i { color: var(--sage); }
+    .modal-features {
+      display: flex; gap: 24px; padding: 20px 0;
+      border-top: 1px solid var(--cream); border-bottom: 1px solid var(--cream);
+      margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .modal-feat { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--charcoal); }
+    .modal-feat i { color: var(--sage); }
+    .modal-desc { font-size: 0.9rem; color: var(--warm-gray); line-height: 1.8; margin-bottom: 28px; }
+    .modal-actions { display: flex; gap: 12px; }
+    .modal-actions .btn-primary { flex: 1; justify-content: center; }
+    .modal-actions .btn-outline { flex: 1; justify-content: center; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 90px; right: 30px; z-index: 9999;
+      background: var(--forest); color: var(--cream);
+      padding: 14px 22px; border-radius: 12px; font-size: 0.875rem;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: var(--shadow-lg); opacity: 0;
+      transform: translateY(20px); transition: var(--transition);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast i { color: var(--gold); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-wrap img { height: 400px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-divider:nth-child(4) { display: none; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 18px 5%; }
+      nav.scrolled { padding: 12px 5%; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 70px 5%; }
+      .hero-content { padding: 0 5%; }
+      .hero-title { font-size: 2.8rem; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .search-box { flex-direction: column; gap: 8px; padding: 12px; }
+      .search-fields { flex-direction: column; }
+      .search-btn { width: 100%; justify-content: center; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .properties-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .stat-divider { display: none; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .form-row { grid-template-columns: 1fr; }
+      .modal-actions { flex-direction: column; }
+      .contact-form-wrap { padding: 28px; }
+      .cta-form { flex-direction: column; border-radius: 16px; }
+      .cta-form input { padding: 8px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose"><i class="fa fa-times"></i></button>
+  <a href="#imoveis" onclick="closeMobile()">Imóveis</a>
+  <a href="#sobre" onclick="closeMobile()">Sobre</a>
+  <a href="#servicos" onclick="closeMobile()">Serviços</a>
+  <a href="#depoimentos" onclick="closeMobile()">Depoimentos</a>
+  <a href="#contato" onclick="closeMobile()">Contato</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 9h3v11h14V9h3L12 2z"/>
+        <path d="M9 22V12h6v10"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">SHIZEN</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#imoveis">Imóveis</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Falar com Especialista</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-leaf"></i>
+      <span>Imobiliária Premium · Desde 2010</span>
+    </div>
+    <h1 class="hero-title">
+      Encontre o lar<br/><em>da sua natureza</em>
+    </h1>
+    <p class="hero-sub">
+      Na Shizen, cada imóvel é uma escolha de vida. Conectamos pessoas a espaços que respeitam a harmonia entre o conforto e a natureza.
+    </p>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+      <div class="search-tabs">
+        <button class="search-tab active" onclick="setTab(this)">Comprar</button>
+        <button class="search-tab" onclick="setTab(this)">Alugar</button>
+        <button class="search-tab" onclick="setTab(this)">Comercial</button>
+      </div>
+      <div class="search-fields">
+        <div class="search-field">
+          <i class="fas fa-map-marker-alt"></i>
+          <input type="text" placeholder="Bairro, cidade ou região..." />
+        </div>
+        <div class="search-field">
+          <i class="fas fa-home"></i>
+          <select>
+            <option value="">Tipo de imóvel</option>
+            <option>Casa</option>
+            <option>Apartamento</option>
+            <option>Terreno</option>
+            <option>Cobertura</option>
+            <option>Sítio / Chácara</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <i class="fas fa-tag"></i>
+          <select>
+            <option value="">Faixa de preço</option>
+            <option>Até R$ 300 mil</option>
+            <option>R$ 300 mil – R$ 600 mil</option>
+            <option>R$ 600 mil – R$ 1 mi</option>
+            <option>R$ 1 mi – R$ 3 mi</option>
+            <option>Acima de R$ 3 mi</option>
+          </select>
+        </div>
+      </div>
+      <button class="search-btn" onclick="doSearch()">
+        <i class="fas fa-search"></i> Buscar
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num" data-target="1200">0</div>
+        <div class="hero-stat-label">Imóveis Disponíveis</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-target="3800">0</div>
+        <div class="hero-stat-label">Famílias Atendidas</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-target="15">0</div>
+        <div class="hero-stat-label">Anos de Experiência</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Explorar</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicos">
+  <div class="services-header">
+    <div>
+      <div class="section-label">O que fazemos</div>
+      <h2 class="section-title">Soluções completas<br/><em>em imóveis</em></h2>
+    </div>
+    <p class="services-sub">
+      Da busca à entrega das chaves, a Shizen cuida de cada etapa com atenção, transparência e expertise.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-search-location"></i></div>
+      <div class="service-title">Compra e Venda</div>
+      <p class="service-desc">Assessoria completa para comprar ou vender seu imóvel com segurança jurídica, avaliação de mercado e negociação especializada.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-key"></i></div>
+      <div class="service-title">Locação</div>
+      <p class="service-desc">Gestão de locação residencial e comercial com análise criteriosa de inquilinos, contratos e administração mensal.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+      <div class="service-title">Avaliação de Imóveis</div>
+      <p class="service-desc">Laudos de avaliação mercadológica precisos com base em dados reais, para vender pelo preço certo ou garantir o melhor investimento.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-file-contract"></i></div>
+      <div class="service-title">Consultoria Jurídica</div>
+      <p class="service-desc">Análise de documentação, due diligence imobiliária e suporte contratual para transações seguras e sem surpresas.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-building"></i></div>
+      <div class="service-title">Imóveis Comerciais</div>
+      <p class="service-desc">Especialistas em lojas, salas, galpões e terrenos comerciais. Estratégia de expansão para pequenas e grandes empresas.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-leaf"></i></div>
+      <div class="service-title">Imóveis Rurais</div>
+      <p class="service-desc">Sítios, chácaras, fazendas e loteamentos rurais. Nossa especialidade única — natureza e investimento juntos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section id="imoveis">
+  <div class="properties-header">
+    <div>
+      <div class="section-label">Portfólio</div>
+      <h2 class="section-title">Imóveis em <em>destaque</em></h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all" onclick="filterProps(this)">Todos</button>
+      <button class="filter-tab" data-filter="venda" onclick="filterProps(this)">Comprar</button>
+      <button class="filter-tab" data-filter="aluguel" onclick="filterProps(this)">Alugar</button>
+      <button class="filter-tab" data-filter="comercial" onclick="filterProps(this)">Comercial</button>
+    </div>
+  </div>
+
+  <div class="properties-grid" id="propertiesGrid">
+    <!-- Cards gerados por JS -->
+  </div>
+
+  <div class="load-more-wrap">
+    <button class="btn-outline" onclick="loadMore()">
+      <i class="fas fa-plus"></i> Ver mais imóveis
+    </button>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="reveal">
+      <div class="stat-num counter" data-target="1200">0</div>
+      <div class="stat-label">Imóveis Cadastrados</div>
+    </div>
+    <div class="stat-divider reveal"></div>
+    <div class="reveal">
+      <div class="stat-num counter" data-target="3800">0</div>
+      <div class="stat-label">Clientes Satisfeitos</div>
+    </div>
+    <div class="stat-divider reveal"></div>
+    <div class="reveal">
+      <div class="stat-num counter" data-target="98">0</div>
+      <div class="stat-label">% de Satisfação</div>
+    </div>
+    <div class="stat-divider reveal"></div>
+    <div class="reveal">
+      <div class="stat-num counter" data-target="15">0</div>
+      <div class="stat-label">Anos no Mercado</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Imóvel Shizen" />
+      <div class="about-img-badge">
+        <div class="about-img-badge-num">#1</div>
+        <div class="about-img-badge-label">Imobiliária da Região</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Sobre a Shizen</div>
+      <h2 class="section-title">Mais de 15 anos<br/><em>transformando vidas</em></h2>
+      <p class="about-desc">
+        Shizen — natureza em japonês — é mais do que um nome. É a filosofia que guia cada negociação: conexão genuína entre pessoas e espaços que respeitam a vida, o ambiente e o futuro.
+      </p>
+      <p class="about-desc">
+        Fundada em 2010, somos referência em imóveis residenciais, comerciais e rurais com uma equipe de mais de 40 especialistas apaixonados pelo que fazem.
+      </p>
+      <ul class="about-features">
+        <li><i class="fas fa-check-circle"></i> CRECI credenciado e regularizado</li>
+        <li><i class="fas fa-check-circle"></i> Carteira exclusiva com +1.200 imóveis</li>
+        <li><i class="fas fa-check-circle"></i> Atendimento humanizado e personalizado</li>
+        <li><i class="fas fa-check-circle"></i> Expertise em imóveis de alto padrão</li>
+        <li><i class="fas fa-check-circle"></i> Processo 100% digital e transparente</li>
+      </ul>
+      <a href="#contato" class="btn-primary">
+        Conheça nossa equipe <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="depoimentos">
+  <div class="testimonials-header">
+    <div class="section-label" style="justify-content:center">Depoimentos</div>
+    <h2 class="section-title">O que nossos <em>clientes dizem</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">A equipe Shizen entendeu exatamente o que eu precisava. Em menos de 3 semanas já tinha as chaves do meu apartamento. Processo totalmente transparente e sem stress.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Cliente" />
+        <div>
+          <div class="testi-name">Ana Ferreira</div>
+          <div class="testi-role">Arquiteta · Manaus</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Vendi meu imóvel acima do preço que esperava. O suporte jurídico foi impecável e me senti seguro em cada etapa da negociação. Recomendo sem hesitar.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Cliente" />
+        <div>
+          <div class="testi-name">Roberto Almeida</div>
+          <div class="testi-role">Empresário · Amazonas</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Finalmente encontrei um sítio que era exatamente o que sonhava. A Shizen tem expertise em imóveis rurais que nenhuma outra imobiliária da região tem. Nota 10.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Cliente" />
+        <div>
+          <div class="testi-name">Carla Mendes</div>
+          <div class="testi-role">Médica · Manacapuru</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-content reveal">
+    <h2 class="cta-title">Seu próximo lar<br/><em>começa aqui</em></h2>
+    <p class="cta-sub">Cadastre seu e-mail e receba em primeira mão os lançamentos e oportunidades exclusivas da Shizen.</p>
+    <div class="cta-form">
+      <input type="email" id="ctaEmail" placeholder="Seu melhor e-mail..." />
+      <button onclick="subscribeEmail()">Quero receber</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contato">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-label">Fale Conosco</div>
+      <h2 class="section-title">Pronto para<br/><em>começar?</em></h2>
+      <p class="contact-desc">Nossa equipe está disponível para tirar dúvidas, agendar visitas e encontrar o imóvel perfeito para você. Entre em contato agora.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <div class="contact-item-label">Endereço</div>
+            <div class="contact-item-value">Av. Eduardo Ribeiro, 520 — Centro, Manaus/AM</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <div>
+            <div class="contact-item-label">Telefone / WhatsApp</div>
+            <div class="contact-item-value">(92) 99999-0000</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="contact-item-label">E-mail</div>
+            <div class="contact-item-value">contato@shizenimob.com.br</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <div class="contact-item-label">Horário</div>
+            <div class="contact-item-value">Seg–Sex: 8h–18h · Sáb: 9h–13h</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <div class="form-title">Envie uma mensagem</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nome</label>
+          <input class="form-input" type="text" placeholder="Seu nome completo" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Telefone</label>
+          <input class="form-input" type="tel" placeholder="(00) 00000-0000" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input class="form-input" type="email" placeholder="seu@email.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Interesse</label>
+        <select class="form-select">
+          <option>Quero comprar um imóvel</option>
+          <option>Quero alugar um imóvel</option>
+          <option>Quero vender meu imóvel</option>
+          <option>Quero avaliar meu imóvel</option>
+          <option>Imóvel rural / sítio</option>
+          <option>Imóvel comercial</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mensagem</label>
+        <textarea class="form-textarea" placeholder="Conte-nos mais sobre o que procura..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">
+        <i class="fas fa-paper-plane"></i>&nbsp; Enviar Mensagem
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 9h3v11h14V9h3L12 2z"/>
+            <path d="M9 22V12h6v10"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">SHIZEN</span>
+      </a>
+      <p class="footer-desc">
+        自然 — Natureza.<br/>
+        Conectando pessoas a espaços que inspiram, protegem e transformam vidas desde 2010.
+      </p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Imóveis</h4>
+      <ul class="footer-links">
+        <li><a href="#">Casas à Venda</a></li>
+        <li><a href="#">Apartamentos</a></li>
+        <li><a href="#">Terrenos</a></li>
+        <li><a href="#">Imóveis Rurais</a></li>
+        <li><a href="#">Comercial</a></li>
+        <li><a href="#">Lançamentos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul class="footer-links">
+        <li><a href="#">Sobre a Shizen</a></li>
+        <li><a href="#">Nossa Equipe</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Trabalhe Conosco</a></li>
+        <li><a href="#">CRECI</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Suporte</h4>
+      <ul class="footer-links">
+        <li><a href="#">Central de Ajuda</a></li>
+        <li><a href="#">Política de Privacidade</a></li>
+        <li><a href="#">Termos de Uso</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Shizen Imobiliária. Todos os direitos reservados.</div>
+    <div class="footer-creci">CRECI-AM 00000 · CNPJ 00.000.000/0001-00</div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" aria-label="Voltar ao topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMsg">Mensagem enviada!</span>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <img class="modal-img" id="modalImg" src="" alt="Imóvel" />
+    <div class="modal-body">
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-loc"><i class="fas fa-map-marker-alt"></i><span id="modalLoc"></span></div>
+      <div class="modal-features">
+        <div class="modal-feat"><i class="fas fa-bed"></i><span id="modalBed"></span></div>
+        <div class="modal-feat"><i class="fas fa-bath"></i><span id="modalBath"></span></div>
+        <div class="modal-feat"><i class="fas fa-car"></i><span id="modalParking"></span></div>
+        <div class="modal-feat"><i class="fas fa-ruler-combined"></i><span id="modalArea"></span></div>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <a href="#contato" class="btn-primary" onclick="closeModal()"><i class="fas fa-phone-alt"></i> Falar com Corretor</a>
+        <button class="btn-outline" onclick="closeModal()"><i class="fas fa-calendar-alt"></i> Agendar Visita</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== PROPERTIES DATA =====
+const properties = [
+  {
+    id: 1, type: 'venda',
+    img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80',
+    price: 'R$ 1.280.000', name: 'Casa Moderna com Piscina',
+    location: 'Ponta Negra, Manaus', beds: 4, baths: 3, parking: 2, area: '340m²',
+    desc: 'Residência sofisticada em condomínio fechado, com acabamento premium, piscina aquecida, área gourmet e jardim paisagístico. Ideal para famílias que valorizam qualidade e segurança.'
+  },
+  {
+    id: 2, type: 'venda',
+    img: 'https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&q=80',
+    price: 'R$ 680.000', name: 'Apartamento Alto Padrão',
+    location: 'Adrianópolis, Manaus', beds: 3, baths: 2, parking: 2, area: '128m²',
+    desc: 'Apartamento com vista panorâmica da cidade, varanda gourmet, cozinha americana e 2 suítes. Edifício com infraestrutura completa: piscina, academia e salão de festas.'
+  },
+  {
+    id: 3, type: 'aluguel',
+    img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80',
+    price: 'R$ 4.500<span>/mês</span>', name: 'Cobertura Duplex Exclusiva',
+    location: 'Dom Pedro, Manaus', beds: 3, baths: 2, parking: 2, area: '210m²',
+    desc: 'Cobertura única com terraço privativo, jacuzzi e churrasqueira. Localização privilegiada próxima aos principais centros comerciais e gastronômicos de Manaus.'
+  },
+  {
+    id: 4, type: 'venda',
+    img: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80',
+    price: 'R$ 2.100.000', name: 'Mansão em Condomínio Fechado',
+    location: 'Tarumã, Manaus', beds: 5, baths: 4, parking: 4, area: '520m²',
+    desc: 'Propriedade de alto padrão com arquitetura contemporânea, piscina infinita, cinema em casa, home office e área verde privilegiada em um dos melhores condomínios de Manaus.'
+  },
+  {
+    id: 5, type: 'aluguel',
+    img: 'https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=600&q=80',
+    price: 'R$ 2.800<span>/mês</span>', name: 'Apartamento Studio Moderno',
+    location: 'Centro, Manaus', beds: 1, baths: 1, parking: 1, area: '52m²',
+    desc: 'Studio moderno e funcional, ideal para jovens profissionais. Mobiliado, próximo ao metrô, comércio e hospitais. Prédio com portaria 24h e área de coworking.'
+  },
+  {
+    id: 6, type: 'comercial',
+    img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80',
+    price: 'R$ 890.000', name: 'Sala Comercial Premium',
+    location: 'Flores, Manaus', beds: 0, baths: 2, parking: 3, area: '180m²',
+    desc: 'Sala comercial em edifício AAA com recepção, salas de reunião, copa e varanda. Ideal para escritórios de advocacia, consultórios ou empresas de médio porte.'
+  },
+  {
+    id: 7, type: 'venda',
+    img: 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80',
+    price: 'R$ 420.000', name: 'Casa Térrea Familiar',
+    location: 'Alvorada, Manaus', beds: 3, baths: 2, parking: 2, area: '190m²',
+    desc: 'Casa confortável com amplo quintal, área de lazer completa e localização privilegiada próxima a escolas, mercados e transporte público. Perfeita para famílias.'
+  },
+  {
+    id: 8, type: 'venda',
+    img: 'https://images.unsplash.com/photo-1592595896616-c37162298647?w=600&q=80',
+    price: 'R$ 350.000', name: 'Sítio às Margens do Rio',
+    location: 'Manacapuru, AM', beds: 3, baths: 2, parking: 3, area: '5.000m²',
+    desc: 'Sítio com acesso direto ao rio, casa sede reformada, frutas nativas, poço artesiano e galpão. A 60km de Manaus, ideal para lazer, produção rural ou ecoturismo.'
+  },
+  {
+    id: 9, type: 'aluguel',
+    img: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80',
+    price: 'R$ 5.200<span>/mês</span>', name: 'Casa em Condomínio de Luxo',
+    location: 'Ponta Negra, Manaus', beds: 4, baths: 3, parking: 3, area: '380m²',
+    desc: 'Casa espaçosa em condomínio com segurança 24h, clube privativo, piscinas e quadras. Acabamento premium com cozinha gourmet, sala ampla e suíte master com closet.'
+  },
+];
+
+let visibleCount = 6;
+let currentFilter = 'all';
+
+function renderProperties() {
+  const grid = document.getElementById('propertiesGrid');
+  const filtered = currentFilter === 'all'
+    ? properties
+    : properties.filter(p => p.type === currentFilter);
+  const toShow = filtered.slice(0, visibleCount);
+
+  grid.innerHTML = toShow.map(p => `
+    <div class="prop-card" onclick='openModal(${p.id})'>
+      <div class="prop-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        <div class="prop-badge ${p.type === 'aluguel' ? 'aluguel' : ''}">
+          ${p.type === 'venda' ? 'Venda' : p.type === 'aluguel' ? 'Aluguel' : 'Comercial'}
+        </div>
+        <button class="prop-fav" id="fav${p.id}" onclick='toggleFav(event, ${p.id})'>
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+      <div class="prop-info">
+        <div class="prop-price">${p.price}</div>
+        <div class="prop-name">${p.name}</div>
+        <div class="prop-location"><i class="fas fa-map-marker-alt"></i>${p.location}</div>
+        <div class="prop-details">
+          ${p.beds > 0 ? `<div class="prop-detail"><i class="fas fa-bed"></i>${p.beds} Quartos</div>` : ''}
+          <div class="prop-detail"><i class="fas fa-bath"></i>${p.baths} Banheiros</div>
+          <div class="prop-detail"><i class="fas fa-ruler-combined"></i>${p.area}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProps(btn) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = btn.dataset.filter;
+  visibleCount = 6;
+  renderProperties();
+}
+
+function loadMore() {
+  visibleCount += 3;
+  renderProperties();
+  showToast('Mais imóveis carregados!');
+}
+
+// ===== MODAL =====
+function openModal(id) {
+  const p = properties.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('modalImg').src = p.img;
+  document.getElementById('modalPrice').innerHTML = p.price;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalLoc').textContent = p.location;
+  document.getElementById('modalBed').textContent = p.beds > 0 ? `${p.beds} Quartos` : 'Comercial';
+  document.getElementById('modalBath').textContent = `${p.baths} Banheiros`;
+  document.getElementById('modalParking').textContent = `${p.parking} Vagas`;
+  document.getElementById('modalArea').textContent = p.area;
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay') && e.type !== 'click') return;
+  if (e && e.currentTarget === document.getElementById('modalOverlay') && e.target !== e.currentTarget) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ===== FAVORITES =====
+const favs = new Set();
+function toggleFav(e, id) {
+  e.stopPropagation();
+  const btn = document.getElementById('fav' + id);
+  const icon = btn.querySelector('i');
+  if (favs.has(id)) {
+    favs.delete(id);
+    btn.classList.remove('liked');
+    icon.className = 'far fa-heart';
+    showToast('Removido dos favoritos');
+  } else {
+    favs.add(id);
+    btn.classList.add('liked');
+    icon.className = 'fas fa-heart';
+    showToast('Adicionado aos favoritos ❤️');
+  }
+}
+
+// ===== SEARCH =====
+function setTab(btn) {
+  document.querySelectorAll('.search-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function doSearch() {
+  showToast('Buscando imóveis para você...');
+  setTimeout(() => {
+    document.getElementById('imoveis').scrollIntoView({ behavior: 'smooth' });
+  }, 600);
+}
+
+// ===== NAVBAR SCROLL =====
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  document.getElementById('backTop').classList.toggle('visible', window.scrollY > 500);
+});
+
+// ===== MOBILE MENU =====
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+document.getElementById('mobileClose').addEventListener('click', closeMobile);
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===== REVEAL ON SCROLL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== COUNTER ANIMATION =====
+function animateCounter(el, target) {
+  let start = 0;
+  const duration = 1800;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target).toLocaleString('pt-BR');
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target.toLocaleString('pt-BR');
+  };
+  requestAnimationFrame(step);
+}
+
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target, parseInt(e.target.dataset.target));
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter, [data-target]').forEach(el => counterObs.observe(el));
+
+// ===== TOAST =====
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3200);
+}
+
+// ===== FORMS =====
+function submitForm() {
+  showToast('✅ Mensagem enviada! Retornaremos em breve.');
+}
+function subscribeEmail() {
+  const v = document.getElementById('ctaEmail').value;
+  if (!v || !v.includes('@')) { showToast('⚠️ Digite um e-mail válido.'); return; }
+  document.getElementById('ctaEmail').value = '';
+  showToast('🌿 Inscrito! Você receberá novidades em breve.');
+}
+
+// ===== INIT =====
+renderProperties();
+// Re-observe after render
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (!el.classList.contains('visible')) observer.observe(el);
+  });
+}, 100);
+</script>
+</body>
+</html>
